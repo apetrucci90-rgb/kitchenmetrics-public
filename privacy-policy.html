@@ -22,7 +22,7 @@
 <p class="meta">
   App: <strong>KitchenMetrics — Professional Cooking Suite</strong> (<code>com.kitchenmetrics.app</code>)<br>
   Platforms: Android and iOS<br>
-  Effective: 12 July 2026 · Last updated: 16 December 2026
+  Effective: 12 July 2026 · Last updated: 22 December 2026
 </p>
 
 <div class="box">
@@ -97,15 +97,16 @@ It does not track you across apps or websites, and builds no profile of you. It 
 permission on iOS, because it has nothing to track you with.</p>
 
 <h2>6. Permissions</h2>
-<p>KitchenMetrics requests <strong>no permission that grants access to your device or your data</strong> on
-either platform. It has no access to your location, camera, microphone, contacts, files or storage.</p>
+<p>KitchenMetrics contains no advertising, analytics, or tracking permissions. On Android it holds no access
+to your location, camera, microphone, contacts, or tracking. On iOS, microphone and speech-recognition
+permissions remain inactive until you explicitly tap the voice button inside DeltaX.</p>
 <p><strong>Android:</strong> in particular it does <strong>not</strong> hold the <code>INTERNET</code>
 permission, so it cannot send anything anywhere. For completeness, the build contains one internal,
 signature-level permission (<code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>) that the Android support
 libraries add automatically. It is scoped to this app, is used only so the app's own components can talk to
 each other, and grants no access to anything on your phone. We mention it because it appears in the
 manifest and we would rather list it than have you find it.</p>
-<p><strong>iOS:</strong> the app declares <strong>only</strong> <code>NSFaceIDUsageDescription</code>, used strictly for local biometric lock/unlock of the app via iOS <code>LocalAuthentication</code> (biometric templates remain inside the iOS Secure Enclave and are never readable by the app). It declares no usage descriptions for camera, microphone, photo library, location, contacts, or tracking, so iOS cannot prompt for any of them.</p>
+<p><strong>iOS:</strong> the app declares <code>NSFaceIDUsageDescription</code> (strictly for local biometric lock/unlock of the app via iOS <code>LocalAuthentication</code>; biometric templates remain inside the iOS Secure Enclave and are never readable by the app), plus <code>NSMicrophoneUsageDescription</code> and <code>NSSpeechRecognitionUsageDescription</code> used <strong>only</strong> when you explicitly tap the DeltaX microphone button for on-demand voice dictation via Apple <code>SFSpeechRecognizer</code> (preferring on-device offline recognition when supported on your device, and falling back to Apple's system speech recognition service if no offline speech model is installed). Audio is processed solely during active dictation and is never saved to disk or sent to any KitchenMetrics server. It declares no usage descriptions for camera, photo library, location, contacts, or tracking.</p>
 
 <h2>7. Children</h2>
 <p>KitchenMetrics is a professional tool for kitchen and hospitality work. It is not directed at children and
